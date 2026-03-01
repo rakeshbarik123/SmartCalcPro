@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Help and documentation for SmartCalc Pro - Learn how to use our professional calculator">
+    <meta name="theme-color" content="#0f0f23">
+    <title>Help - SmartCalc Pro</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Page-specific styles -->
+    <style>
+        .help-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .help-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+        
+        .help-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .help-subtitle {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+        
+        .help-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+        
+        .help-section h2 {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .help-section h3 {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-3);
+            margin-top: var(--space-6);
+        }
+        
+        .help-section p {
+            color: var(--text-secondary);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-4);
+        }
+        
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+        
+        .shortcut-item {
+            background: var(--surface-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            transition: all var(--transition-fast);
+        }
+        
+        .shortcut-item:hover {
+            background: var(--surface-tertiary);
+            border-color: var(--border-secondary);
+        }
+        
+        .shortcut-key {
+            background: var(--surface-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            padding: var(--space-1) var(--space-2);
+            font-family: var(--font-family-mono);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--accent-primary);
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .shortcut-desc {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: var(--space-4) 0;
+        }
+        
+        .feature-list li {
+            background: var(--surface-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            transition: all var(--transition-fast);
+        }
+        
+        .feature-list li:hover {
+            background: var(--surface-tertiary);
+            border-color: var(--border-secondary);
+            transform: translateX(4px);
+        }
+        
+        .feature-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: var(--text-base);
+        }
+        
+        .feature-content h4 {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .feature-content p {
+            color: var(--text-tertiary);
+            font-size: var(--text-sm);
+            line-height: var(--line-height-normal);
+            margin-bottom: 0;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--text-inverse);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin: var(--space-4) 0;
+        }
+        
+        .tip-box h4 {
+            font-size: var(--text-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all var(--transition-fast);
+        }
+        
+        .back-link:hover {
+            color: var(--accent-secondary);
+            transform: translateX(-4px);
+        }
+        
+        .code-block {
+            background: var(--surface-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3);
+            font-family: var(--font-family-mono);
+            font-size: var(--text-sm);
+            color: var(--text-primary);
+            margin: var(--space-3) 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="help-container">
+            <a href="../index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Calculator
+            </a>
+            
+            <header class="help-header">
+                <h1 class="help-title">Help & Documentation</h1>
+                <p class="help-subtitle">Everything you need to know about SmartCalc Pro</p>
+            </header>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🚀</span>
+                    Getting Started
+                </h2>
+                <p>
+                    SmartCalc Pro is designed to be intuitive and easy to use. Simply open the calculator in your 
+                    browser and start performing calculations. The interface is clean and modern, with all essential 
+                    functions easily accessible.
+                </p>
+                
+                <h3>Basic Operations</h3>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">➕</div>
+                        <div class="feature-content">
+                            <h4>Addition</h4>
+                            <p>Click numbers and the + button, or use your keyboard</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">➖</div>
+                        <div class="feature-content">
+                            <h4>Subtraction</h4>
+                            <p>Use the - button or keyboard minus key</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">✖️</div>
+                        <div class="feature-content">
+                            <h4>Multiplication</h4>
+                            <p>Click × or use * key on keyboard</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">➗</div>
+                        <div class="feature-content">
+                            <h4>Division</h4>
+                            <p>Click ÷ or use / key on keyboard</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">⌨️</span>
+                    Keyboard Shortcuts
+                </h2>
+                <p>
+                    For power users, SmartCalc Pro supports comprehensive keyboard navigation. You can perform 
+                    all operations without ever touching your mouse.
+                </p>
+                
+                <div class="shortcut-grid">
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">0-9</span>
+                        <span class="shortcut-desc">Numbers</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">+ - * /</span>
+                        <span class="shortcut-desc">Operators</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Enter</span>
+                        <span class="shortcut-desc">Calculate</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Space</span>
+                        <span class="shortcut-desc">Calculate</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Escape</span>
+                        <span class="shortcut-desc">Clear All</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Backspace</span>
+                        <span class="shortcut-desc">Delete</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Delete</span>
+                        <span class="shortcut-desc">Delete</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">.</span>
+                        <span class="shortcut-desc">Decimal</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">%</span>
+                        <span class="shortcut-desc">Percent</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">x X</span>
+                        <span class="shortcut-desc">Multiply</span>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>
+                        <span style="font-size: 1.2em;">💡</span>
+                        Pro Tip
+                    </h4>
+                    <p>You can also use the numpad on your keyboard for faster number entry and calculations!</p>
+                </div>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">📝</span>
+                    History Management
+                </h2>
+                <p>
+                    SmartCalc Pro automatically saves your calculation history, allowing you to review and reuse 
+                    previous calculations. The history panel shows your last 20 calculations.
+                </p>
+                
+                <h3>History Features</h3>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">💾</div>
+                        <div class="feature-content">
+                            <h4>Auto-Save</h4>
+                            <p>All calculations are automatically saved to your browser's local storage</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-content">
+                            <h4>Load Previous</h4>
+                            <p>Click any history item to load that calculation back into the calculator</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🗑️</div>
+                        <div class="feature-content">
+                            <h4>Clear History</h4>
+                            <p>Use the Clear button to remove all history entries</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">👁️</div>
+                        <div class="feature-content">
+                            <h4>Toggle Panel</h4>
+                            <p>Click the History link in the navbar to show/hide the history panel</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🎨</span>
+                    Theme System
+                </h2>
+                <p>
+                    Personalize your calculator experience with our theme system. Choose between dark and light modes, 
+                    or let the app automatically match your system preferences.
+                </p>
+                
+                <h3>Theme Options</h3>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">🌙</div>
+                        <div class="feature-content">
+                            <h4>Dark Mode</h4>
+                            <p>Easy on the eyes, perfect for low-light environments</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">☀️</div>
+                        <div class="feature-content">
+                            <h4>Light Mode</h4>
+                            <p>Clean and bright, ideal for well-lit spaces</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-content">
+                            <h4>Auto Switch</h4>
+                            <p>Automatically follows your system's theme preference</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">💾</div>
+                        <div class="feature-content">
+                            <h4>Persistent Choice</h4>
+                            <p>Your theme preference is saved and restored on each visit</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🔧</span>
+                    Advanced Features
+                </h2>
+                
+                <h3>Expression Building</h3>
+                <p>
+                    SmartCalc Pro allows you to build complex expressions before calculating. The expression display 
+                    shows your complete calculation, while the result display shows the current answer.
+                </p>
+                
+                <div class="code-block">
+                    Example: 15 + 25 × 2 - 10 ÷ 5 = 63
+                </div>
+                
+                <h3>Error Prevention</h3>
+                <p>
+                    The calculator includes intelligent error prevention to ensure accurate calculations:
+                </p>
+                <ul style="color: var(--text-secondary); line-height: var(--line-height-relaxed); margin-left: var(--space-6);">
+                    <li>Prevents multiple consecutive operators</li>
+                    <li>Blocks calculations starting with operators</li>
+                    <li>Prevents duplicate decimal points in numbers</li>
+                    <li>Handles division by zero gracefully</li>
+                    <li>Validates expressions before calculation</li>
+                </ul>
+                
+                <h3>Result Formatting</h3>
+                <p>
+                    Results are automatically formatted for readability:
+                </p>
+                <ul style="color: var(--text-secondary); line-height: var(--line-height-relaxed); margin-left: var(--space-6);">
+                    <li>Removes unnecessary trailing zeros</li>
+                    <li>Uses scientific notation for very large/small numbers</li>
+                    <li>Limits decimal precision for readability</li>
+                    <li>Handles integer and floating-point results appropriately</li>
+                </ul>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">📱</span>
+                    Mobile & Responsive Design
+                </h2>
+                <p>
+                    SmartCalc Pro works perfectly on all devices, from smartphones to desktop computers. The interface 
+                    automatically adapts to your screen size for optimal usability.
+                </p>
+                
+                <h3>Mobile Features</h3>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-content">
+                            <h4>Touch Optimized</h4>
+                            <p>Buttons are sized perfectly for touch interaction</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-content">
+                            <h4>Orientation Support</h4>
+                            <p>Works in both portrait and landscape modes</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <h4>Fast Performance</h4>
+                            <p>Optimized for mobile processors and networks</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <section class="help-section">
+                <h2>
+                    <span style="font-size: 1.5em;">❓</span>
+                    Frequently Asked Questions
+                </h2>
+                
+                <h3>Q: Does SmartCalc Pro work offline?</h3>
+                <p>A: Yes! Once loaded, the calculator works completely offline. No internet connection is required for calculations.</p>
+                
+                <h3>Q: Where is my calculation history stored?</h3>
+                <p>A: History is stored locally in your browser using localStorage. It never leaves your device and is private to you.</p>
+                
+                <h3>Q: Can I use SmartCalc Pro on multiple devices?</h3>
+                <p>A: Yes, it works on any modern browser. However, history is stored locally and won't sync between devices.</p>
+                
+                <h3>Q: Is my data private?</h3>
+                <p>A: Absolutely. No data is sent to external servers. Everything happens locally in your browser.</p>
+                
+                <h3>Q: What browsers are supported?</h3>
+                <p>A: SmartCalc Pro works on all modern browsers including Chrome, Firefox, Safari, Edge, and Opera.</p>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    
+    <!-- JavaScript -->
+    <script src="../assets/js/theme.js"></script>
+    <script>
+        // Load navbar and footer components
+        async function loadComponents() {
+            try {
+                // Load navbar
+                const navbarResponse = await fetch('../components/navbar.html');
+                const navbarHtml = await navbarResponse.text();
+                document.getElementById('navbar-placeholder').innerHTML = navbarHtml;
+                
+                // Load footer
+                const footerResponse = await fetch('../components/footer.html');
+                const footerHtml = await footerResponse.text();
+                document.getElementById('footer-placeholder').innerHTML = footerHtml;
+                
+                // Initialize theme
+                const theme = new ThemeManager();
+                theme.init();
+                
+                // Update active nav link
+                document.querySelector('.navbar-link[href="pages/help.html"]').classList.add('active');
+                
+            } catch (error) {
+                console.error('Failed to load components:', error);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadComponents);
+        } else {
+            loadComponents();
+        }
+    </script>
+</body>
+</html>

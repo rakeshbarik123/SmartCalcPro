@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About SmartCalc Pro - Learn about our professional web calculator">
+    <meta name="theme-color" content="#0f0f23">
+    <title>About - SmartCalc Pro</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Page-specific styles -->
+    <style>
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+        
+        .about-title {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .about-subtitle {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+        
+        .about-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+        
+        .about-section h2 {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .about-section p {
+            color: var(--text-secondary);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--space-4);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+        
+        .feature-card {
+            background: var(--surface-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            transition: all var(--transition-fast);
+        }
+        
+        .feature-card:hover {
+            background: var(--surface-tertiary);
+            border-color: var(--border-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-3);
+            font-size: var(--text-lg);
+        }
+        
+        .feature-title {
+            font-size: var(--text-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .feature-description {
+            color: var(--text-tertiary);
+            font-size: var(--text-sm);
+            line-height: var(--line-height-normal);
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-top: var(--space-4);
+        }
+        
+        .tech-badge {
+            background: var(--surface-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-full);
+            padding: var(--space-2) var(--space-4);
+            font-size: var(--text-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+        
+        .tech-badge:hover {
+            background: var(--accent-primary);
+            color: var(--text-inverse);
+            border-color: var(--accent-primary);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            transition: all var(--transition-fast);
+        }
+        
+        .back-link:hover {
+            color: var(--accent-secondary);
+            transform: translateX(-4px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="about-container">
+            <a href="../index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Calculator
+            </a>
+            
+            <header class="about-header">
+                <h1 class="about-title">About SmartCalc Pro</h1>
+                <p class="about-subtitle">Professional Web Calculator for the Modern Era</p>
+            </header>
+            
+            <section class="about-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🎯</span>
+                    Our Mission
+                </h2>
+                <p>
+                    SmartCalc Pro is designed to be the most professional and feature-rich web calculator available. 
+                    Built with modern web technologies and a focus on user experience, it provides a powerful calculation 
+                    tool that works seamlessly across all devices without requiring any installation or external dependencies.
+                </p>
+                <p>
+                    We believe that essential tools should be accessible, fast, and reliable. SmartCalc Pro delivers 
+                    on all three fronts while maintaining the highest standards of privacy and performance.
+                </p>
+            </section>
+            
+            <section class="about-section">
+                <h2>
+                    <span style="font-size: 1.5em;">✨</span>
+                    Key Features
+                </h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🧮</div>
+                        <h3 class="feature-title">Core Calculator</h3>
+                        <p class="feature-description">
+                            Accurate arithmetic operations with support for decimals, percentages, and complex expressions
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3 class="feature-title">Calculation History</h3>
+                        <p class="feature-description">
+                            Automatically saves your last 20 calculations with localStorage persistence
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⌨️</div>
+                        <h3 class="feature-title">Keyboard Support</h3>
+                        <p class="feature-description">
+                            Full keyboard navigation with intuitive shortcuts for power users
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3 class="feature-title">Modern UI</h3>
+                        <p class="feature-description">
+                            Beautiful glassmorphism design with smooth animations and transitions
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🌙</div>
+                        <h3 class="feature-title">Theme System</h3>
+                        <p class="feature-description">
+                            Dark and light modes with automatic system preference detection
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Responsive Design</h3>
+                        <p class="feature-description">
+                            Optimized for all screen sizes from mobile phones to desktop displays
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="about-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🛠️</span>
+                    Technology Stack
+                </h2>
+                <p>
+                    SmartCalc Pro is built entirely with vanilla web technologies, ensuring maximum compatibility 
+                    and minimal dependencies. Our commitment to simplicity means no frameworks, no external libraries, 
+                    and no vendor lock-in.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">Vanilla JavaScript</span>
+                    <span class="tech-badge">CSS Grid</span>
+                    <span class="tech-badge">Flexbox</span>
+                    <span class="tech-badge">CSS Variables</span>
+                    <span class="tech-badge">LocalStorage API</span>
+                    <span class="tech-badge">ES6+</span>
+                </div>
+            </section>
+            
+            <section class="about-section">
+                <h2>
+                    <span style="font-size: 1.5em;">🔒</span>
+                    Privacy & Security
+                </h2>
+                <p>
+                    Your privacy is our priority. SmartCalc Pro operates entirely within your browser - no data is 
+                    ever sent to external servers. All calculations and history are stored locally on your device using 
+                    the browser's localStorage API.
+                </p>
+                <p>
+                    We don't use analytics, tracking scripts, or any third-party services that could compromise your privacy. 
+                    What you calculate stays private.
+                </p>
+            </section>
+            
+            <section class="about-section">
+                <h2>
+                    <span style="font-size: 1.5em;">📈</span>
+                    Version History
+                </h2>
+                <p><strong>Version 1.0.0</strong> - Initial Release</p>
+                <ul style="color: var(--text-secondary); line-height: var(--line-height-relaxed); margin-left: var(--space-6);">
+                    <li>Core calculator functionality with arithmetic operations</li>
+                    <li>Calculation history with localStorage persistence</li>
+                    <li>Keyboard input support with comprehensive shortcuts</li>
+                    <li>Dark and light theme system</li>
+                    <li>Responsive design for all devices</li>
+                    <li>Modern glassmorphism UI with smooth animations</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <div id="footer-placeholder"></div>
+    
+    <!-- JavaScript -->
+    <script src="../assets/js/theme.js"></script>
+    <script>
+        // Load navbar and footer components
+        async function loadComponents() {
+            try {
+                // Load navbar
+                const navbarResponse = await fetch('../components/navbar.html');
+                const navbarHtml = await navbarResponse.text();
+                document.getElementById('navbar-placeholder').innerHTML = navbarHtml;
+                
+                // Load footer
+                const footerResponse = await fetch('../components/footer.html');
+                const footerHtml = await footerResponse.text();
+                document.getElementById('footer-placeholder').innerHTML = footerHtml;
+                
+                // Initialize theme
+                const theme = new ThemeManager();
+                theme.init();
+                
+                // Update active nav link
+                document.querySelector('.navbar-link[href="pages/about.html"]').classList.add('active');
+                
+            } catch (error) {
+                console.error('Failed to load components:', error);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadComponents);
+        } else {
+            loadComponents();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<div class="calculator-container">
+  <main class="calculator">
+    <div class="calculator-display">
+      <div class="expression-display" id="expression-display"></div>
+      <div class="result-display" id="result-display">0</div>
+    </div>
+    
+    <div class="calculator-buttons">
+      <button class="calculator-btn calculator-btn--function" data-value="ac">AC</button>
+      <button class="calculator-btn calculator-btn--function" data-value="del">DEL</button>
+      <button class="calculator-btn calculator-btn--function" data-value="%">%</button>
+      <button class="calculator-btn calculator-btn--operator" data-value="/">÷</button>
+      
+      <button class="calculator-btn calculator-btn--number" data-value="7">7</button>
+      <button class="calculator-btn calculator-btn--number" data-value="8">8</button>
+      <button class="calculator-btn calculator-btn--number" data-value="9">9</button>
+      <button class="calculator-btn calculator-btn--operator" data-value="*">×</button>
+      
+      <button class="calculator-btn calculator-btn--number" data-value="4">4</button>
+      <button class="calculator-btn calculator-btn--number" data-value="5">5</button>
+      <button class="calculator-btn calculator-btn--number" data-value="6">6</button>
+      <button class="calculator-btn calculator-btn--operator" data-value="-">−</button>
+      
+      <button class="calculator-btn calculator-btn--number" data-value="1">1</button>
+      <button class="calculator-btn calculator-btn--number" data-value="2">2</button>
+      <button class="calculator-btn calculator-btn--number" data-value="3">3</button>
+      <button class="calculator-btn calculator-btn--operator" data-value="+">+</button>
+      
+      <button class="calculator-btn calculator-btn--number calculator-btn--zero" data-value="0">0</button>
+      <button class="calculator-btn calculator-btn--number" data-value=".">.</button>
+      <button class="calculator-btn calculator-btn--equals" data-value="=">=</button>
+    </div>
+  </main>
+  
+  <aside class="history-panel" id="history-panel">
+    <div class="history-header">
+      <h2 class="history-title">History</h2>
+      <button class="history-clear" onclick="clearHistory()">Clear</button>
+    </div>
+    <div class="history-list" id="history-list">
+      <div class="history-empty">No calculations yet</div>
+    </div>
+  </aside>
+</div>
